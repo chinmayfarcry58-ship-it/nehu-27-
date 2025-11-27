@@ -1,0 +1,63 @@
+/* Mobile-first responsive birthday page */
+:root{
+--bg: linear-gradient(180deg,#ffc6e9 0%, #ffe6f5 100%);
+--card: rgba(255,255,255,0.9);
+--accent: #3da9ff;
+--muted: #6b6b6b;
+--radius: 18px;
+--shadow: 0 8px 30px rgba(0,0,0,0.08);
+--glass: rgba(255,255,255,0.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.page{width:100%;max-width:980px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:14px}
+.title{font-size:1.1rem;margin:0;color:#3a0a1e}
+.icon{background:transparent;border:0;font-size:1.1rem}
+.play{background:transparent;border:0;font-weight:600;color:var(--accent)}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+.photoWrap{width:100%;display:flex;align-items:center;justify-content:center}
+.photoWrap img{width:64%;max-width:360px;border-radius:16px;box-shadow:0 10px 30px rgba(255,92,158,0.15)}
+.message h2{margin:0 0 6px 0;color:#7a1a3a}
+.big{font-size:1.15rem;margin:6px 0}
+.soft{color:var(--muted);margin:8px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:10px 14px;border-radius:12px;border:0;background:transparent;cursor:pointer}
+.btn.primary{background:var(--accent) /* blue hearts accent */;color:white;box-shadow:0 6px 18px rgba(255,92,158,0.18);font-weight:700}
+.small{color:var(--muted);font-size:0.82rem}
+.gallery{margin-top:12px}
+.gallery h3{margin:0 0 8px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.footer{margin-top:12px;text-align:center}
+
+
+/* Confetti canvas covers the page when active */
+#confettiCanvas{position:fixed;left:0;top:0;pointer-events:none;width:100%;height:100%;z-index:999}
+
+
+/* Larger screen adjustments */
+@media(min-width:720px){
+.hero{grid-template-columns:420px 1fr;gap:24px}
+.photoWrap img{width:100%;max-width:420px}
+.title{font-size:1.3rem}
+.grid img{height:140px}
+}
+
+
+/* Add subtle floating hearts animation */
+@keyframes floaty{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-30px);opacity:0}}
+.heart{position:absolute;width:18px;height:18px;background:#3da9ff;border-radius:6px;filter:blur(.2px);opacity:.9}
+
+
+
+
+/* Small accessibility focus styles */
+button:focus{outline:3px solid rgba(255,92,158,0.18);outline-offset:2px}
+
+
+
+
+/* End of style.css */
